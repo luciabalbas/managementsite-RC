@@ -33,9 +33,9 @@ export const AuthContextProvider = ({children}) => {
     
 
     return (
-        <AuthContext value={{ ...state, dispatch }}>
+        <AuthContext.Provider value={{ ...state, dispatch }}>
             {children}
-        </AuthContext>
+        </AuthContext.Provider>
     )
 }
 

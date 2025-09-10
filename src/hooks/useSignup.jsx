@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { projectAuth } from "../firebase/config";
+import { projectAuth, projectFirestore } from "../firebase/config";
 import { useAuthContext } from "./useAuthContext";
 
 export const useSignup = () => {
@@ -14,15 +14,19 @@ export const useSignup = () => {
 
         try {
             const res = await projectAuth.createUserWithEmailAndPassword(email, password)
-            console.log(res.user)
             if (!res.user) {
                 throw new Error('Could not complete the signup')
             }
 
             await res.user.updateProfile({ displayName })
-
+            
+            await projectFirestore.collection('users').doc(res.user.uid).set({
+                online: true,
+                displayName,
+            })
+            
             dispatch({ type: 'LOGIN', payload: res.user })
-
+            
             if(!isCancelled) {
                 setIsPending(false)
                 setError(null)

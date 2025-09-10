@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuthContext } from "./useAuthContext";
-import { projectAuth } from "../firebase/config";
+import { projectAuth, projectFirestore } from "../firebase/config";
 
 export const useLogin = () => {
     const [isCancelled, setIsCancelled] = useState(false)
@@ -16,8 +16,10 @@ export const useLogin = () => {
             // login user
             const res = await projectAuth.signInWithEmailAndPassword(email, password)
 
+            await projectFirestore.collection('users').doc(res.user.uid).update({ online: true })
+
             // dispatch login action
-            dispatch({ type: 'LOGIN', payload: res.user })
+            dispatch({ type: 'LOGING', payload: res.user })
 
             // update States
             if(!isCancelled) {

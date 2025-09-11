@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useState } from "react";
-import { projectFirestore, timestam } from "../firebase/config";
+import { projectFirestore, timestamp } from "../firebase/config";
 
 const initialState = {
     document: null,
@@ -61,7 +61,7 @@ export const useFirestore = (collection) => {
     const addDocument = async (doc) => {
         dispatch({ type: 'IS_PENDING' })
         try {
-            const createdAt = timestam.fromDate(new Date())
+            const createdAt = timestamp.fromDate(new Date())
             const addedDocument = await ref.add({ ...doc, createdAt })
             dispatchIfNotCancelled({ type: 'ADDED_DOCUMENT', payload: addedDocument })
         } catch (error) {

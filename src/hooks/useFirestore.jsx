@@ -38,6 +38,13 @@ const firestoreReducer = (state, action) => {
                 success: true,
                 error: null
             }
+        case 'UPDATED_DOCUMENT':
+            return {
+                document: action.payload,
+                isPending: false,
+                success: true,
+                error: null
+            }
         default:
             return state
     }
@@ -80,9 +87,21 @@ export const useFirestore = (collection) => {
         }
     }
 
+    // update a document
+    const updateDocument = async (id, updates) => {
+        dispatch({ type: 'IS_PENDING' })
+        try {
+            const updateDocument = await ref.doc(id).update(updates)
+            dispatchIfNotCancelled({ type: 'UPDATED_DOCUMENT', payload: updateDocument })
+            return updateDocument
+        } catch (error) {
+            dispatchIfNotCancelled({ type: 'ERROR', payload: error.message })
+        }
+    }
+
     useEffect(() => {
         return () => setIsCancelled(true)
     }, [])
 
-    return { addDocument, deleteDocument, response }
+    return { addDocument, deleteDocument, updateDocument, response }
 }

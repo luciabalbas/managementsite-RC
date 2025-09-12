@@ -37,7 +37,7 @@ function App() {
               {!user && <Login />}
               {user && <Redirect to='/' />}
             </Route>
-            <Route exact path='/project/:id'>
+            <Route exact path='/projects/:id'>
               {!user && <Redirect to='/login' />}
               {user && <Project />}
             </Route>

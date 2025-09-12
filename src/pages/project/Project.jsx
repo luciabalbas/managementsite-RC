@@ -1,10 +1,11 @@
 import React from 'react'
 import { useDocuments } from '../../hooks/useDocument'
 import { useParams } from 'react-router-dom'
+import ProjectSummary from './ProjectSummary'
+import ProjectComments from './ProjectComments'
 
 // styles
 import './Project.css'
-import ProjectSummary from './ProjectSummary'
 
 export default function Project() {
   const { id } = useParams()
@@ -21,6 +22,7 @@ export default function Project() {
   return (
     <div className='project-details'>
       <ProjectSummary project={document} />
+      <ProjectComments />
     </div>
   )
 }
